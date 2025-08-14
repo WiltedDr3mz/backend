@@ -4,14 +4,14 @@ const crudcontroller = require("../controllers/crud.controller");
 
 const crud = new crudcontroller();
 
-const tabla = "";
-const idcampo = "";
+const tabla = "equipos";
+const idcampo = "id_equipo";
 
 // Rutas para operaciones CRUD
 
 router.get("/", async (req, res) => {
   try {
-    const equipos = await crud.obtenerTodos(tabla);
+    const datos = await crud.obtenerTodos(tabla);
     res.json(datos);
   } catch (error) {
     console.error("Error al obtener los equipos:", error);
